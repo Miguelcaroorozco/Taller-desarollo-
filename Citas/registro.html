@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-header">
+            <h1>Crear Cuenta</h1>
+            <p>Completa el formulario para registrarte</p>
+        </div>
+
+        <div id="notification" class="notification"></div>
+
+        <form action="registro.php" method="POST" id="registerForm">
+            <div class="form-group">
+                <label for="nombres">Nombre Completo</label>
+                <input 
+                    type="text" 
+                    id="nombres" 
+                    name="nombres" 
+                    placeholder="Ingresa tu nombre completo"
+                    required
+                >
+                <div class="error-message" id="nombres-error"></div>
+                <div class="success-message" id="nombres-success"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="correo">Correo Electrónico</label>
+                <input 
+                    type="email" 
+                    id="correo" 
+                    name="correo" 
+                    placeholder="Ingresa tu correo electrónico"
+                    required
+                >
+                <div class="error-message" id="correo-error"></div>
+                <div class="success-message" id="correo-success"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="contrasena">Contraseña</label>
+                <input 
+                    type="password" 
+                    id="contrasena" 
+                    name="contrasena" 
+                    placeholder="Crea una contraseña segura"
+                    required
+                >
+                <div class="password-strength" id="password-strength"></div>
+                <div class="error-message" id="contrasena-error"></div>
+                <div class="success-message" id="contrasena-success"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmar_contrasena">Confirmar Contraseña</label>
+                <input 
+                    type="password" 
+                    id="confirmar_contrasena" 
+                    name="confirmar_contrasena" 
+                    placeholder="Confirma tu contraseña"
+                    required
+                >
+                <div class="error-message" id="confirmar-error"></div>
+                <div class="success-message" id="confirmar-success"></div>
+            </div>
+
+            <button type="submit" class="btn-register" id="submitBtn">Registrarse</button>
+        </form>
+
+        <div class="login-link">
+            <a href="login.html">¿Ya tienes cuenta? Inicia sesión aquí</a>
+        </div>
+    </div>
+
+    <script>
+        // Referencias a elementos
+        const form = document.getElementById('registerForm');
+        const inputs = {
+            nombres: document.getElementById('nombres'),
+            correo: document.getElementById('correo'),
+            contrasena: document.getElementById('contrasena'),
+            confirmar: document.getElementById('confirmar_contrasena')
+        };
+
+        // Función para mostrar errores
+        function showError(field, message) {
+            const input = inputs[field];
+            const errorDiv = document.getElementById(field === 'confirmar' ? 'confirmar-error' : field + '-error');
+            const successDiv = document.getElementById(field === 'confirmar' ? 'confirmar-success' : field + '-success');
+            
+            input.classList.add('error');
+            input.classList.remove('success');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            successDiv.style.display = 'none';
+        }
+
+        // Función para mostrar éxito
+        function showSuccess(field, message = '✓ Válido') {
+            const input = inputs[field];
+            const errorDiv = document.getElementById(field === 'confirmar' ? 'confirmar-error' : field + '-error');
+            const successDiv = document.getElementById(field === 'confirmar' ? 'confirmar-success' : field + '-success');
+            
+            input.classList.remove('error');
+            input.classList.add('success');
+            errorDiv.style.display = 'none';
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+        }
+
+        // Validación de nombre
+        inputs.nombres.addEventListener('input', function() {
+            const nombre = this.value.trim();
+            if (nombre.length < 2) {
+                showError('nombres', 'El nombre debe tener al menos 2 caracteres');
+            } else if (!/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/.test(nombre)) {
+                showError('nombres', 'El nombre solo puede contener letras y espacios');
+            } else {
+                showSuccess('nombres');
+            }
+        });
+
+        // Validación de correo
+        inputs.correo.addEventListener('input', function() {
+            const email = this.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(email)) {
+                showError('correo', 'Ingresa un correo electrónico válido');
+            } else {
+                showSuccess('correo');
+            }
+        });
+
+        // Validación de contraseña y medidor de fortaleza
+        inputs.contrasena.addEventListener('input', function() {
+            const password = this.value;
+            const strengthDiv = document.getElementById('password-strength');
+            
+            if (password.length < 6) {
+                showError('contrasena', 'La contraseña debe tener al menos 6 caracteres');
+                strengthDiv.textContent = '';
+            } else {
+                // Calcular fortaleza
+                let strength = 0;
+                if (password.length >= 8) strength++;
+                if (/[A-Z]/.test(password)) strength++;
+                if (/[a-z]/.test(password)) strength++;
+                if (/[0-9]/.test(password)) strength++;
+                if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+                if (strength <= 2) {
+                    strengthDiv.textContent = 'Débil';
+                    strengthDiv.className = 'password-strength strength-weak';
+                } else if (strength <= 3) {
+                    strengthDiv.textContent = 'Medio';
+                    strengthDiv.className = 'password-strength strength-medium';
+                } else {
+                    strengthDiv.textContent = 'Fuerte';
+                    strengthDiv.className = 'password-strength strength-strong';
+                }
+
+                showSuccess('contrasena');
+            }
+
+            // Revalidar confirmación si ya tiene contenido
+            if (inputs.confirmar.value) {
+                validatePasswordConfirmation();
+            }
+        });
+
+        // Validación de confirmación de contraseña
+        function validatePasswordConfirmation() {
+            const password = inputs.contrasena.value;
+            const confirm = inputs.confirmar.value;
+
+            if (confirm !== password) {
+                showError('confirmar', 'Las contraseñas no coinciden');
+                return false;
+            } else if (confirm.length > 0) {
+                showSuccess('confirmar');
+                return true;
+            }
+            return false;
+        }
+
+        inputs.confirmar.addEventListener('input', validatePasswordConfirmation);
+
+        // Validación del formulario al enviar
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Validar todos los campos
+            let isValid = true;
+
+            // Validar nombre
+            if (inputs.nombres.value.trim().length < 2) {
+                showError('nombres', 'El nombre es obligatorio');
+                isValid = false;
+            }
+
+            // Validar email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(inputs.correo.value.trim())) {
+                showError('correo', 'Correo electrónico inválido');
+                isValid = false;
+            }
+
+            // Validar contraseña
+            if (inputs.contrasena.value.length < 6) {
+                showError('contrasena', 'La contraseña debe tener al menos 6 caracteres');
+                isValid = false;
+            }
+
+            // Validar confirmación
+            if (inputs.contrasena.value !== inputs.confirmar.value) {
+                showError('confirmar', 'Las contraseñas no coinciden');
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Deshabilitar botón durante el envío
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Registrando...';
+
+                // Enviar formulario
+                this.submit();
+            }
+        });
+
+        // Mostrar notificaciones si hay parámetros en la URL
+        window.addEventListener('load', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const notification = document.getElementById('notification');
+            
+            if (urlParams.has('error')) {
+                notification.className = 'notification error';
+                notification.textContent = urlParams.get('error');
+                notification.style.display = 'block';
+            } else if (urlParams.has('success')) {
+                notification.className = 'notification success';
+                notification.textContent = urlParams.get('success');
+                notification.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

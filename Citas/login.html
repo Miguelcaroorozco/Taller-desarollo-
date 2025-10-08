@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>Bienvenido</h1>
+            <p>Inicia sesión en tu cuenta</p>
+        </div>
+
+        <div id="notification" class="notification"></div>
+
+        <form action="login.php" method="POST" id="loginForm">
+            <div class="form-group">
+                <label for="correo">Correo Electrónico</label>
+                <input 
+                    type="email" 
+                    id="correo" 
+                    name="correo" 
+                    placeholder="Ingresa tu correo electrónico"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="contrasena">Contraseña</label>
+                <input 
+                    type="password" 
+                    id="contrasena" 
+                    name="contrasena" 
+                    placeholder="Ingresa tu contraseña"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn-login">Iniciar Sesión</button>
+        </form>
+
+        <div class="forgot-password">
+            <a href="#">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <div class="forgot-password" style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 15px;">
+            <a href="registro.html">¿No tienes cuenta? Regístrate aquí</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            const correo = document.getElementById('correo').value.trim();
+            const contrasena = document.getElementById('contrasena').value.trim();
+
+            if (!correo || !contrasena) {
+                e.preventDefault();
+                alert('Por favor, completa todos los campos');
+                return false;
+            }
+
+            // Validar formato de email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(correo)) {
+                e.preventDefault();
+                alert('Por favor, ingresa un correo electrónico válido');
+                return false;
+            }
+
+            // Validar longitud mínima de contraseña
+            if (contrasena.length < 6) {
+                e.preventDefault();
+                alert('La contraseña debe tener al menos 6 caracteres');
+                return false;
+            }
+        });
+
+        // Mostrar notificaciones si hay parámetros en la URL
+        window.addEventListener('load', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const notification = document.getElementById('notification');
+            
+            if (urlParams.has('error')) {
+                notification.className = 'notification error';
+                notification.textContent = urlParams.get('error');
+                notification.style.display = 'block';
+            } else if (urlParams.has('success')) {
+                notification.className = 'notification success';
+                notification.textContent = urlParams.get('success');
+                notification.style.display = 'block';
+            }
+        });
+
+        // Efecto de focus en los inputs
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+
+            input.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.parentElement.classList.remove('focused');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

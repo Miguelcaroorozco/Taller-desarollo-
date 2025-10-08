@@ -1,0 +1,93 @@
+/* Estilos generales */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+/* Contenedores */
+.container, .login-container, .register-container {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 450px;
+}
+
+/* Encabezados */
+.header, .login-header, .register-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.header h1, .login-header h1, .register-header h1 { color: #333; font-size: 28px; margin-bottom: 10px; }
+.header p, .login-header p, .register-header p { color: #666; font-size: 14px; }
+
+/* Formularios */
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 5px; color: #333; font-weight: 500; }
+.form-group input { width: 100%; padding: 12px; border: 2px solid #e1e1e1; border-radius: 8px; font-size: 16px; transition: border-color 0.3s ease; }
+.form-group input:focus { outline: none; border-color: #667eea; }
+.form-group input.error { border-color: #e74c3c; }
+.form-group input.success { border-color: #27ae60; }
+
+/* Botones */
+.btn, .btn-login, .btn-register {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+.btn:hover, .btn-login:hover, .btn-register:hover { transform: translateY(-2px); }
+.btn:active, .btn-login:active, .btn-register:active { transform: translateY(0); }
+.btn-register:disabled { background: #bdc3c7; cursor: not-allowed; transform: none; }
+
+/* Espaciado entre botones (ya no se usa welcome) */
+
+/* Variantes pequeñas y de peligro/alternas */
+.btn-sm { padding: 8px 10px; font-size: 14px; width: auto; }
+.btn-danger { background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); }
+.btn-secondary { background: linear-gradient(135deg, #6c757d 0%, #495057 100%); }
+
+/* Tablas */
+.table-wrapper { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; }
+.table thead th { background: #f8f9fa; color: #333; }
+
+/* Vínculos secundarios */
+.forgot-password, .login-link { text-align: center; margin-top: 20px; }
+/* No aplicar el color de enlace a elementos que son botones (class .btn) */
+.forgot-password a:not(.btn), .login-link a:not(.btn) { color: #667eea; text-decoration: none; font-size: 14px; }
+.forgot-password a:not(.btn):hover, .login-link a:not(.btn):hover { text-decoration: underline; }
+/* Asegurar contraste en anchors con clase btn */
+a.btn, a.btn:visited { color: #fff; }
+
+/* Notificaciones */
+.notification { padding: 10px; border-radius: 5px; margin-bottom: 20px; font-size: 14px; display: none; }
+.notification.error { background-color: #ffe6e6; color: #d63031; border-left: 4px solid #d63031; }
+.notification.success { background-color: #e8f5e8; color: #27ae60; border-left: 4px solid #27ae60; }
+
+/* Placeholder: estilos de secciones adicionales */
+
+/* Acciones en landing */
+.actions { display: flex; flex-direction: column; gap: 12px; }
+
+/* Responsivo */
+@media (max-width: 480px) {
+  .container, .login-container, .register-container { margin: 20px; padding: 30px 20px; }
+}
